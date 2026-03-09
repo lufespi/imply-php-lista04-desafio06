@@ -39,10 +39,10 @@ Route::prefix('posts')->controller(PostController::class)->group(function (): vo
 // Endpoints - Comentários
 Route::controller(CommentController::class)->group(function (): void {
 
-    Route::get('/posts/{postId}/comments', 'index');
+    Route::get('/posts/{post_id}/comments', 'index');
 
     Route::middleware('auth:sanctum')->group(function (): void {
-        Route::post('/posts/{postId}/comments', 'store');
+        Route::post('/posts/{post_id}/comments', 'store');
         Route::delete('/comments/{id}', 'destroy');
     });
 
