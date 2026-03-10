@@ -82,7 +82,7 @@ body {
 .form-group input {
   background-color: var(--white);
   width: 100%;
-  padding: 0.8rem 1rem;
+  padding: 0.6rem 1rem;
   font-size: 1rem;
   border: 2px solid var(--border-color);
   border-radius: 8px;
