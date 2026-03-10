@@ -10,11 +10,11 @@ readonly class PostData
         public string $id,
         public string $title,
         public string $content,
-        public string $author_id,
+        public string $authorId,
         public PostStatus $status,
-        public DateTimeInterface $created_at,
-        public DateTimeInterface $updated_at,
-        public ?DateTimeInterface $deleted_at = null,
+        public DateTimeInterface $createdAt,
+        public DateTimeInterface $updatedAt,
+        public ?DateTimeInterface $deletedAt = null,
     ) {}
 
     public function toArray(): array
@@ -23,11 +23,11 @@ readonly class PostData
             'id' => $this->id,
             'title' => $this->title,
             'content' => $this->content,
-            'author_id' => $this->author_id,
+            'author_id' => $this->authorId,
             'status' => $this->status->value,
-            'created_at' => $this->created_at->format('Y-m-d H:i:s'),
-            'updated_at' => $this->updated_at->format('Y-m-d H:i:s'),
-            'deleted_at' => $this->deleted_at?->format('Y-m-d H:i:s'),
+            'created_at' => $this->createdAt->format('Y-m-d H:i:s'),
+            'updated_at' => $this->updatedAt->format('Y-m-d H:i:s'),
+            'deleted_at' => $this->deletedAt?->format('Y-m-d H:i:s'),
         ];
     }
 }
