@@ -18,12 +18,6 @@ class Comment extends Model
         'content',
     ];
 
-    protected $casts = [
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime',
-    ];
-
     public function post(): BelongsTo
     {
         return $this->belongsTo(Post::class);

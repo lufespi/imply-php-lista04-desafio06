@@ -21,12 +21,12 @@ class Post extends Model
         'status',
     ];
 
-    protected $casts = [
-        'status' => PostStatus::class,
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'status' => PostStatus::class,
+        ];
+    }
 
     public function author(): BelongsTo
     {
