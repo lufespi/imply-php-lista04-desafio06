@@ -9,6 +9,6 @@ class CommentPolicy
 {
     public function delete(User $user, CommentData $comment): bool
     {
-        return $comment->author_id === $user->id;
+        return $comment->authorId === $user->id;
     }
 }

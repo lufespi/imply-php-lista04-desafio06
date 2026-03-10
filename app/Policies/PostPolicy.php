@@ -10,7 +10,7 @@ class PostPolicy
 {
     public function update(User $user, PostData $post): bool
     {
-        if ($post->author_id !== $user->id) {
+        if ($post->authorId !== $user->id) {
             return false;
         }
 
@@ -23,11 +23,12 @@ class PostPolicy
 
     public function delete(User $user, PostData $post): bool
     {
-        return $post->author_id === $user->id;
+        return $post->authorId === $user->id;
     }
+
 
     public function archive(User $user, PostData $post): bool
     {
-        return $post->author_id === $user->id;
+        return $post->authorId === $user->id;
     }
 }
