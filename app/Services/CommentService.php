@@ -25,7 +25,7 @@ class CommentService
         }
 
         if ($post->status === PostStatus::ARCHIVED) {
-            throw new BadRequestHttpException('Não é possível comentar em posts arquivados.');
+            throw new BadRequestHttpException('Você não pode comentar em posts arquivados!');
         }
 
         $data['post_id'] = $post_id;
