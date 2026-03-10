@@ -1,0 +1,145 @@
+:root {
+    --primary-color: #090464;
+    --primary-hover: #090464;;
+
+    --secondary-color: #f0f0f0;
+    --tertiary-color: #00847b;
+
+    --text-primary: #0b0b0b;
+    --text-secondary: #f0f0f0;
+
+    --white: #dedede;
+    --border-color: #00847b;
+
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    color: var(--text-primary);
+    background-color: var(--primary-color);
+    
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.login-card {
+  background: var(--secondary-color);
+  color: var(--text-primary);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 3rem;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.login-header p {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-group input {
+  background-color: var(--white);
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--tertiary-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.login-footer p {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.login-footer a {
+  color: var(--tertiary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-footer a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+footer {
+    background-color: var(--secondary-color);
+    padding: 2rem 2rem;
+}
+
+footer p {
+    align-items: center;
+    text-align: center;
+}
+
+footer a{
+    color: var(--tertiary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
