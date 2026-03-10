@@ -12,20 +12,20 @@ class EloquentPostRepository implements PostRepositoryInterface
     public function create(array $data): PostData
     {
         $post = Post::create($data);
-        
+
         return $this->modelToData($post);
     }
 
     public function findById(string $id, bool $include_non_published = false): ?PostData
     {
         $query = Post::query();
-        
+
         if (!$include_non_published) {
             $query->where('status', PostStatus::PUBLISHED->value);
         }
-        
+
         $post = $query->find($id);
-        
+
         return $post ? $this->modelToData($post) : null;
     }
 
@@ -34,7 +34,7 @@ class EloquentPostRepository implements PostRepositoryInterface
         $posts = Post::where('status', PostStatus::PUBLISHED->value)
             ->orderBy('created_at', 'desc')
             ->get();
-        
+
         return $posts->map(fn(Post $post) => $this->modelToData($post))->all();
     }
 
@@ -42,14 +42,14 @@ class EloquentPostRepository implements PostRepositoryInterface
     {
         $post = Post::findOrFail($post_id);
         $post->update($data);
-        
+
         return $this->modelToData($post->fresh());
     }
 
     public function delete(string $post_id): bool
     {
         $post = Post::findOrFail($post_id);
-        
+
         return $post->delete();
     }
 
@@ -58,7 +58,7 @@ class EloquentPostRepository implements PostRepositoryInterface
         $post = Post::findOrFail($post_id);
         $post->status = PostStatus::ARCHIVED;
         $post->save();
-        
+
         return $this->modelToData($post->fresh());
     }
 
@@ -68,11 +68,11 @@ class EloquentPostRepository implements PostRepositoryInterface
             id: $post->id,
             title: $post->title,
             content: $post->content,
-            author_id: $post->author_id,
+            authorId: $post->author_id,
             status: $post->status,
-            created_at: $post->created_at,
-            updated_at: $post->updated_at,
-            deleted_at: $post->deleted_at,
+            createdAt: $post->created_at,
+            updatedAt: $post->updated_at,
+            deletedAt: $post->deleted_at,
         );
     }
 }

@@ -11,14 +11,14 @@ class EloquentCommentRepository implements CommentRepositoryInterface
     public function create(array $data): CommentData
     {
         $comment = Comment::create($data);
-        
+
         return $this->modelToData($comment);
     }
 
     public function findById(string $id): ?CommentData
     {
         $comment = Comment::find($id);
-        
+
         return $comment ? $this->modelToData($comment) : null;
     }
 
@@ -27,14 +27,14 @@ class EloquentCommentRepository implements CommentRepositoryInterface
         $comments = Comment::where('post_id', $post_id)
             ->orderBy('created_at', 'desc')
             ->get();
-        
+
         return $comments->map(fn(Comment $comment) => $this->modelToData($comment))->all();
     }
 
     public function delete(string $comment_id): bool
     {
         $comment = Comment::findOrFail($comment_id);
-        
+
         return $comment->delete();
     }
 
@@ -42,12 +42,12 @@ class EloquentCommentRepository implements CommentRepositoryInterface
     {
         return new CommentData(
             id: $comment->id,
-            post_id: $comment->post_id,
-            author_id: $comment->author_id,
+            postId: $comment->post_id,
+            authorId: $comment->author_id,
             content: $comment->content,
-            created_at: $comment->created_at,
-            updated_at: $comment->updated_at,
-            deleted_at: $comment->deleted_at,
+            createdAt: $comment->created_at,
+            updatedAt: $comment->updated_at,
+            deletedAt: $comment->deleted_at,
         );
     }
 }
