@@ -17,23 +17,15 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        // Register repository bindings
         $this->app->bind(UserRepositoryInterface::class, EloquentUserRepository::class);
         $this->app->bind(PostRepositoryInterface::class, EloquentPostRepository::class);
         $this->app->bind(CommentRepositoryInterface::class, EloquentCommentRepository::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // Register policies for Domain DTOs
         Gate::policy(\App\Domain\Post\PostData::class, PostPolicy::class);
         Gate::policy(\App\Domain\Comment\CommentData::class, CommentPolicy::class);
     }

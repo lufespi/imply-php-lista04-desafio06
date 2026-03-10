@@ -21,8 +21,12 @@ class CommentController extends Controller
         try {
             $comments = $this->commentService->getCommentsByPostId($post_id);
 
-            // Convert DTOs to arrays
-            $comments_array = array_map(fn($comment) => $comment->toArray(), $comments);
+            $comments_array = array_map(function($comment) {
+                $commentModel = \App\Models\Comment::with('author')->find($comment->id);
+                $data = $comment->toArray();
+                $data['author_name'] = $commentModel->author->name ?? 'Usuário Desconhecido';
+                return $data;
+            }, $comments);
 
             return response()->json($comments_array, 200);
         } catch (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e) {
@@ -39,7 +43,11 @@ class CommentController extends Controller
                 $request->user()->id
             );
 
-            return response()->json($comment->toArray(), 201);
+            $commentModel = \App\Models\Comment::with('author')->find($comment->id);
+            $data = $comment->toArray();
+            $data['author_name'] = $commentModel->author->name ?? 'Usuário Desconhecido';
+
+            return response()->json($data, 201);
         } catch (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e) {
             return response()->json(['message' => $e->getMessage()], 404);
         } catch (\Symfony\Component\HttpKernel\Exception\BadRequestHttpException $e) {
@@ -55,7 +63,6 @@ class CommentController extends Controller
             return response()->json(['message' => 'Comentário não encontrado.'], 404);
         }
 
-        // Check authorization with DTO
         $this->authorize('delete', $comment);
 
         $this->commentService->deleteComment($id);

@@ -20,9 +20,6 @@ class PostService
         return $this->postRepository->create($data);
     }
 
-    /**
-     * @return PostData[]
-     */
     public function getPublishedPosts(): array
     {
         return $this->postRepository->findPublished();

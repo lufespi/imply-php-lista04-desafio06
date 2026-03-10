@@ -64,6 +64,10 @@ class EloquentPostRepository implements PostRepositoryInterface
 
     private function modelToData(Post $post): PostData
     {
+        if (!$post->relationLoaded('author')) {
+            $post->load('author');
+        }
+
         return new PostData(
             id: $post->id,
             title: $post->title,
@@ -75,4 +79,5 @@ class EloquentPostRepository implements PostRepositoryInterface
             deletedAt: $post->deleted_at,
         );
     }
+
 }

@@ -46,9 +46,8 @@ class AuthController extends Controller
 
     public function me(Request $request): JsonResponse
     {
-        // Convert User model to array for consistent response format
         $user = $request->user();
-        
+
         return response()->json([
             'id' => $user->id,
             'name' => $user->name,

@@ -34,9 +34,6 @@ class CommentService
         return $this->commentRepository->create($data);
     }
 
-    /**
-     * @return CommentData[]
-     */
     public function getCommentsByPostId(string $post_id): array
     {
         $post = $this->postRepository->findById($post_id, true);

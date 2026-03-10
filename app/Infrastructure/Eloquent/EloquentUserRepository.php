@@ -54,19 +54,11 @@ class EloquentUserRepository implements UserRepositoryInterface
         return $user->delete();
     }
 
-    /**
-     * Get User model by email for authentication purposes (token generation)
-     * This is an infrastructure-specific method needed for Sanctum integration
-     */
     public function getModelByEmail(string $email): ?User
     {
         return User::where('email', $email)->first();
     }
 
-    /**
-     * Get User model by ID for authentication purposes (token operations)
-     * This is an infrastructure-specific method needed for Sanctum integration
-     */
     public function getModelById(string $id): ?User
     {
         return User::find($id);
