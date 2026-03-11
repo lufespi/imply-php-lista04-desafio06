@@ -40,6 +40,10 @@ class EloquentCommentRepository implements CommentRepositoryInterface
 
     private function modelToData(Comment $comment): CommentData
     {
+        if (!$comment->relationLoaded('author')) {
+            $comment->load('author');
+        }
+
         return new CommentData(
             id: $comment->id,
             postId: $comment->post_id,
@@ -48,6 +52,7 @@ class EloquentCommentRepository implements CommentRepositoryInterface
             createdAt: $comment->created_at,
             updatedAt: $comment->updated_at,
             deletedAt: $comment->deleted_at,
+            authorName: $comment->author?->name ?? 'Usuário Desconhecido',
         );
     }
 }

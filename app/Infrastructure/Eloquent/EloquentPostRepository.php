@@ -77,6 +77,10 @@ class EloquentPostRepository implements PostRepositoryInterface
             createdAt: $post->created_at,
             updatedAt: $post->updated_at,
             deletedAt: $post->deleted_at,
+            authorName: $post->author?->name ?? 'Usuário Desconhecido',
+            publishedAt: $post->status->value === 'PUBLISHED'
+                ? $post->created_at->format('Y-m-d H:i:s')
+                : null,
         );
     }
 

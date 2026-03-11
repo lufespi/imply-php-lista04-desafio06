@@ -39,7 +39,7 @@ class AuthController extends Controller
 
     public function logout(Request $request): JsonResponse
     {
-        $this->authService->logout($request->user()->id);
+        $this->authService->logout($request->user());
 
         return response()->json(null, 204);
     }
@@ -52,9 +52,9 @@ class AuthController extends Controller
             'id' => $user->id,
             'name' => $user->name,
             'email' => $user->email,
-            'created_at' => $user->created_at->format('Y-m-d\TH:i:s.u\Z'),
-            'updated_at' => $user->updated_at->format('Y-m-d\TH:i:s.u\Z'),
-            'deleted_at' => $user->deleted_at?->format('Y-m-d\TH:i:s.u\Z'),
+            'created_at' => $user->created_at->format('Y-m-d H:i:s'),
+            'updated_at' => $user->updated_at->format('Y-m-d H:i:s'),
+            'deleted_at' => $user->deleted_at?->format('Y-m-d H:i:s'),
         ], 200);
     }
 }
