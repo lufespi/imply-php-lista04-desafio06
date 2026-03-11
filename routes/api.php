@@ -10,7 +10,7 @@ Route::prefix('auth')->controller(AuthController::class)->group(function (): voi
     Route::post('/register', 'register');
     Route::post('/login', 'login');
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('/logout', 'logout');
     });
 });
