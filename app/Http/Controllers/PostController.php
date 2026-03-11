@@ -21,7 +21,7 @@ class PostController extends Controller
     {
         $posts = $this->postService->getPublishedPosts();
 
-        $posts_array = array_map(function($post) {
+        $posts_array = array_map(function($post): mixed {
             return $post->toArray();
         }, $posts);
 
@@ -87,7 +87,6 @@ class PostController extends Controller
             return response()->json(['message' => 'Post não encontrado.'], 404);
         }
 
-        // Check authorization with DTO
         $this->authorize('archive', $post);
 
         $archived_post = $this->postService->archivePost($id);

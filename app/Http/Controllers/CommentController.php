@@ -21,7 +21,7 @@ class CommentController extends Controller
         try {
             $comments = $this->commentService->getCommentsByPostId($post_id);
 
-            $comments_array = array_map(function($comment) {
+            $comments_array = array_map(function($comment): mixed {
                 return $comment->toArray();
             }, $comments);
 
