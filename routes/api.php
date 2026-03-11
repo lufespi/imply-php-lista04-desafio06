@@ -5,24 +5,20 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
-// Endpoints - Autenticação
 Route::prefix('auth')->controller(AuthController::class)->group(function (): void {
 
     Route::post('/register', 'register');
     Route::post('/login', 'login');
 
-    // Explicar na apresentação por que usa-se o middleware somente no logout
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', 'logout');
     });
 });
 
-// Endpoints - Usuário Autenticado
 Route::middleware('auth:sanctum')->controller(AuthController::class)->group(function () {
     Route::get('/me', 'me');
 });
 
-// Endpoints - Posts
 Route::prefix('posts')->controller(PostController::class)->group(function (): void {
 
     Route::get('/', 'index');
@@ -36,7 +32,6 @@ Route::prefix('posts')->controller(PostController::class)->group(function (): vo
     });
 });
 
-// Endpoints - Comentários
 Route::controller(CommentController::class)->group(function (): void {
 
     Route::get('/posts/{post_id}/comments', 'index');
