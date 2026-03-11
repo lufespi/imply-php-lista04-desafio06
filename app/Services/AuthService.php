@@ -46,11 +46,8 @@ class AuthService
         ];
     }
 
-    public function logout(string $user_id): void
+    public function logout($user): void
     {
-        $user_model = $this->userRepository->getModelById($user_id);
-        if ($user_model) {
-            $user_model->currentAccessToken()->delete();
-        }
+        $user->currentAccessToken()->delete();
     }
 }
