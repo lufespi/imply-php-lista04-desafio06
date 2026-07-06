@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LufeMedia - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="login-container">
+    <div class="login-card">
+      <header class="login-header">
+        <h1>Bem-vindo(a)</h1>
+        <p>Preencha os dados de login para continuar</p>
+      </header>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="seu@email.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+        </div>
+
+        <button type="submit" class="btn-primary" id="loginBtn">
+          Entrar
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <p>Não tem uma conta? <a href="register.html">Cadastre-se</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Desenvolvido por <a href="https://github.com/lufespi" target="_blank">Luis Fernando</a></p>
+    <p>&copy; 2026 LufeMedia. Todos os direitos reservados.</p>
+  </footer>
+
+  <script type="module" src="js/api/storage.js"></script>
+  <script type="module" src="js/api/api.js"></script>
+  <script type="module" src="js/api/auth.js"></script>
+</body>
+
+</html>

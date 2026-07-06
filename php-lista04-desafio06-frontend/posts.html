@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LufeMedia - Timeline</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <h1 class="logo">📸 LufeMedia</h1>
+            <nav class="header-nav">
+                <a href="posts.html" class="nav-link active">Timeline</a>
+                <a href="editor.html" class="nav-link">Novo Post</a>
+                <button id="logoutBtn" class="btn-logout">Sair</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="timeline-container">
+        <div class="timeline-content">
+            
+            <div class="create-post-card">
+                <h2>O que você está pensando?</h2>
+                <form id="createPostForm" class="create-post-form">
+                    <input type="text" id="postTitle" name="title" placeholder="Adicione um título ao seu post" required maxlength="255">
+                    <textarea id="postContent" name="content" placeholder="Compartilhe com seus amigos o que você está pensando!" required style="resize: none"></textarea>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Publicar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="postsTimeline" class="posts-timeline">
+                <!-- Implementar JS -->
+            </div>
+
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <p>Nenhum post para exibir. Seja o primeiro a compartilhar um pensamento!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Desenvolvido por <a href="https://github.com/lufespi" target="_blank">Luis Fernando</a></p>
+        <p>&copy; 2026 LufeMedia. Todos os direitos reservados.</p>
+    </footer>
+
+    <script type="module" src="js/api/storage.js"></script>
+    <script type="module" src="js/api/api.js"></script>
+    <script type="module" src="js/api/auth.js"></script>
+    <script type="module" src="js/pages/posts.js"></script>
+</body>
+
+</html>

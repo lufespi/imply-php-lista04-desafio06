@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LufeMedia - Editor de Post</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <h1 class="logo">📸 LufeMedia</h1>
+            <nav class="header-nav">
+                <a href="posts.html" class="nav-link">Timeline</a>
+                <a href="editor.html" class="nav-link active">Novo Post</a>
+                <button id="logoutBtn" class="btn-logout">Sair</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="editor-container">
+        <div class="editor-content">
+            <div class="editor-card">
+                <header class="editor-header">
+                    <h1 id="editorTitle">Criar Novo Post</h1>
+                    <p>Compartilhe suas ideias na LufeMedia</p>
+                </header>
+
+                <form id="editorForm" class="editor-form">
+                    <div class="form-group">
+                        <label for="postTitle">Título do Post</label>
+                        <input type="text" id="postTitle" name="title" placeholder="Escolha um título para o post" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postContent">Conteúdo</label>
+                        <textarea id="postContent" name="content" rows="10" placeholder="Escreva o conteúdo do seu post..." required style="resize: vertical"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="window.location.href='posts.html'">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            Publicar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Desenvolvido por <a href="https://github.com/lufespi" target="_blank">Luis Fernando</a></p>
+        <p>&copy; 2026 LufeMedia. Todos os direitos reservados.</p>
+    </footer>
+
+    <script type="module" src="js/api/storage.js"></script>
+    <script type="module" src="js/api/api.js"></script>
+    <script type="module" src="js/api/auth.js"></script>
+    <script type="module" src="js/pages/editor.js"></script>
+</body>
+
+</html>
